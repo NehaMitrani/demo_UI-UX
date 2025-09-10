@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Blood - Connecting Lives Through Blood Donation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .gradient-bg { background: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #f87171 100%); }
+        .hover-scale { transition: transform 0.3s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        .blood-drop { 
+            background: radial-gradient(circle at 30% 30%, #ef4444, #dc2626);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .notification.success { background-color: #10b981; }
+        .notification.error { background-color: #ef4444; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 blood-drop mr-3"></div>
+                    <span class="text-2xl font-bold text-red-600">Trust Blood</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" class="nav-link text-gray-700 hover:text-red-600 font-medium">Home</button>
+                    <button onclick="showPage('blog')" class="nav-link text-gray-700 hover:text-red-600 font-medium">Blog</button>
+                    <button onclick="showPage('registration')" class="nav-link text-gray-700 hover:text-red-600 font-medium">Registration</button>
+                    <button onclick="showPage('feedback')" class="nav-link text-gray-700 hover:text-red-600 font-medium">Feedback</button>
+                    <button onclick="showPage('faq')" class="nav-link text-gray-700 hover:text-red-600 font-medium">FAQ</button>
+                    <button onclick="showPage('login')" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">Login</button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="showPage('home')" class="block px-3 py-2 text-gray-700 hover:text-red-600">Home</button>
+                <button onclick="showPage('blog')" class="block px-3 py-2 text-gray-700 hover:text-red-600">Blog</button>
+                <button onclick="showPage('registration')" class="block px-3 py-2 text-gray-700 hover:text-red-600">Registration</button>
+                <button onclick="showPage('feedback')" class="block px-3 py-2 text-gray-700 hover:text-red-600">Feedback</button>
+                <button onclick="showPage('faq')" class="block px-3 py-2 text-gray-700 hover:text-red-600">FAQ</button>
+                <button onclick="showPage('login')" class="block px-3 py-2 text-red-600">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="gradient-bg text-white pt-24 pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <div class="w-20 h-20 blood-drop mx-auto mb-8 animate-pulse"></div>
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                        Trust Blood
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-red-100">
+                        Connecting Lives Through Blood Donation
+                    </p>
+                    <p class="text-lg mb-12 text-red-50 max-w-3xl mx-auto">
+                        Join our trusted network of donors and seekers. Every drop counts, every life matters.
+                    </p>
+                    
+                    <!-- Main Action Buttons -->
+                    <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                        <!-- Donor Button -->
+                        <div class="bg-white rounded-2xl p-8 shadow-2xl hover-scale cursor-pointer max-w-sm" onclick="showDonorForm()">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-3xl">❤️</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-3">I Want to Donate</h3>
+                                <p class="text-gray-600 mb-4">Be a hero and save lives by donating blood</p>
+                                <div class="bg-red-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                                    Become a Donor
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Seeker Button -->
+                        <div class="bg-white rounded-2xl p-8 shadow-2xl hover-scale cursor-pointer max-w-sm" onclick="showSeekerForm()">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="text-3xl">🆘</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900 mb-3">I Need Blood</h3>
+                                <p class="text-gray-600 mb-4">Find compatible donors quickly and safely</p>
+                                <div class="bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                                    Find Donors
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8 text-center" id="statsSection">
+                    <div>
+                        <div class="text-4xl font-bold text-red-600 mb-2" id="livesSaved">0</div>
+                        <div class="text-gray-600">Lives Saved</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-red-600 mb-2" id="activeDonors">0</div>
+                        <div class="text-gray-600">Active Donors</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-red-600 mb-2" id="partnerHospitals">0</div>
+                        <div class="text-gray-600">Partner Hospitals</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-red-600 mb-2" id="successRate">0</div>
+                        <div class="text-gray-600">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 blood-drop mr-2"></div>
+                            <span class="text-xl font-bold">Trust Blood</span>
+                        </div>
+                        <p class="text-gray-400">Connecting lives through trusted blood donation services.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Quick Links</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white">About Us</a></li>
+                            <li><a href="#" class="hover:text-white">How It Works</a></li>
+                            <li><a href="#" class="hover:text-white">Safety Guidelines</a></li>
+                            <li><a href="#" class="hover:text-white">Success Stories</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Support</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white">Help Center</a></li>
+                            <li><a href="#" class="hover:text-white">Contact Us</a></li>
+                            <li><a href="#" class="hover:text-white">Emergency</a></li>
+                            <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Contact Info</h3>
+                        <ul class="space-y-2 text-gray-400">
+                            <li>📞 1-800-TRUST-BLOOD</li>
+                            <li>📧 info@trustblood.org</li>
+                            <li>📍 123 Life Saver Street</li>
+                            <li>🕒 24/7 Emergency Support</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                    <p>&copy; 2024 Trust Blood. All rights reserved. Saving lives, building trust.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- BLOG PAGE -->
+    <div id="blog" class="page">
+        <div class="pt-20 pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex">
+                    <!-- Left Sidebar with Logo -->
+                    <div class="w-1/4 pr-8">
+                        <div class="sticky top-24">
+                            <div class="bg-white rounded-lg p-6 shadow-lg text-center mb-8">
+                                <div class="w-20 h-20 blood-drop mx-auto mb-4"></div>
+                                <h2 class="text-2xl font-bold text-red-600 mb-2">Trust Blood</h2>
+                                <p class="text-gray-600 text-sm">Connecting Lives Through Blood Donation</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Content -->
+                    <div class="w-3/4">
+                        <h1 class="text-4xl font-bold text-gray-900 mb-8">Our Blog & Partners</h1>
+                        
+                        <!-- Partner Organizations -->
+                        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-6">Organizations We Work With</h2>
+                            
+                            <div class="grid md:grid-cols-2 gap-6" id="partnersSection">
+                                <!-- Partners will be loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Blog Posts -->
+                        <div class="space-y-8" id="blogPosts">
+                            <!-- Blog posts will be loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTRATION PAGE -->
+    <div id="registration" class="page"></div>
+        <div class="pt-20 pb-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-bold text-gray-900 text-center mb-8">Registration</h1>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Donor Registration -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-red-600 mb-6">Donor Registration</h2>
+                        <form id="donorForm" class="space-y-4">
+                            <input type="text" name="name" placeholder="Full Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <input type="email" name="email" placeholder="Email Address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <input type="tel" name="phone" placeholder="Phone Number" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <select name="blood_type" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                <option value="">Select Blood Type</option>
+                                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                            </select>
+                            <input type="date" name="birth_date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <input type="text" name="address" placeholder="Address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <textarea name="medical_history" placeholder="Medical History (if any)" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"></textarea>
+                            <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                                Register as Donor
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <!-- Seeker Registration -->
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-blue-600 mb-6">Seeker Registration</h2>
+                        <form id="seekerForm" class="space-y-4">
+                            <input type="text" name="patient_name" placeholder="Patient Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <input type="text" name="contact_name" placeholder="Contact Person Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <input type="email" name="email" placeholder="Email Address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <input type="tel" name="phone" placeholder="Phone Number" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <select name="blood_type" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">Blood Type Needed</option>
+                                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                            </select>
+                            <input type="text" name="hospital" placeholder="Hospital/Location" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <select name="urgency" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">Urgency Level</option>
+                                <option>Emergency</option>
+                                <option>Urgent</option>
+                                <option>Routine</option>
+                            </select>
+                            <textarea name="details" placeholder="Additional Details" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                            <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                                Register Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FEEDBACK PAGE -->
+    <div id="feedback" class="page">
+        <div class="pt-20 pb-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-bold text-gray-900 text-center mb-8">Your Feedback Matters</h1>
+                
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <form id="feedbackForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" name="name" placeholder="Your Name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <input type="email" name="email" placeholder="Email Address" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                        </div>
+                        
+                        <select name="category" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                            <option value="">Feedback Category</option>
+                            <option>Website Experience</option>
+                            <option>Donation Process</option>
+                            <option>Customer Service</option>
+                            <option>Suggestion</option>
+                            <option>Complaint</option>
+                        </select>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Rate Your Experience</label>
+                            <div class="flex space-x-2">
+                                <button type="button" onclick="setRating(1)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400">⭐</button>
+                                <button type="button" onclick="setRating(2)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400">⭐</button>
+                                <button type="button" onclick="setRating(3)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400">⭐</button>
+                                <button type="button" onclick="setRating(4)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400">⭐</button>
+                                <button type="button" onclick="setRating(5)" class="rating-star text-2xl text-gray-300 hover:text-yellow-400">⭐</button>
+                            </div>
+                            <input type="hidden" name="rating" id="ratingInput" required>
+                        </div>
+                        
+                        <textarea name="message" placeholder="Your detailed feedback..." rows="6" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"></textarea>
+                        
+                        <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Recent Testimonials -->
+                <div class="mt-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">What Our Users Say</h2>
+                    <div class="grid md:grid-cols-2 gap-6" id="testimonialsSection">
+                        <!-- Testimonials will be loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ PAGE -->
+    <div id="faq" class="page">
+        <div class="pt-20 pb-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h1 class="text-4xl font-bold text-gray-900 text-center mb-8">Frequently Asked Questions</h1>
+                
+                <div class="space-y-4" id="faqSection">
+                    <!-- FAQ items will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login" class="page">
+        <div class="pt-20 pb-16">
+            <div class="max-w-md mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 blood-drop mx-auto mb-4"></div>
+                        <h1 class="text-2xl font-bold text-gray-900">Login to Trust Blood</h1>
+                        <p class="text-gray-600">Access your donor or seeker account</p>
+                    </div>
+                    
+                    <form id="loginForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                            <input type="password" name="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" name="remember" class="mr-2">
+                                <span class="text-sm text-gray-600">Remember me</span>
+                            </label>
+                            <a href="#" class="text-sm text-red-600 hover:text-red-800">Forgot password?</a>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                            Sign In
+                        </button>
+                        
+                        <div class="text-center">
+                            <p class="text-gray-600">Don't have an account? 
+                                <button type="button" onclick="showPage('registration')" class="text-red-600 hover:text-red-800 font-medium">Register here</button>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Quick Forms -->
+    <div id="quickModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="quickModalTitle" class="text-xl font-bold"></h2>
+                <button onclick="closeQuickModal()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="quickModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Global variables
+        let currentRating = 0;
+        const API_BASE_URL = 'http://localhost:5000/api';
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-red-600');
+                link.classList.add('text-gray-700');
+            });
+            
+            document.getElementById('mobileMenu').classList.add('hidden');
+
+            // Load page-specific data
+            if (pageId === 'blog') {
+                loadBlogData();
+            } else if (pageId === 'feedback') {
+                loadTestimonials();
+            } else if (pageId === 'faq') {
+                loadFAQs();
+            } else if (pageId === 'home') {
+                loadStats();
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // API calls
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                };
+
+                if (data) {
+                    options.body = JSON.stringify(data);
+                }
+
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message || 'API call failed');
+                }
+
+                return result;
+            } catch (error) {
+                console.error('API Error:', error);
+                showNotification(error.message || 'An error occurred', 'error');
+                return null;
+            }
+        }
+
+        // Load statistics
+        async function loadStats() {
+            const stats = await apiCall('/stats');
+            if (stats) {
+                animateCounter('livesSaved', stats.lives_saved);
+                animateCounter('activeDonors', stats.active_donors);
+                animateCounter('partnerHospitals', stats.partner_hospitals);
+                animateCounter('successRate', stats.success_rate, '%');
+            }
+        }
+
+        function animateCounter(elementId, target, suffix = '') {
+            const element = document.getElementById(elementId);
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + suffix;
+            }, 20);
+        }
+
+        // Load blog data
+        async function loadBlogData() {
+            // Load partners
+            const partners = await apiCall('/partners');
+            if (partners) {
+                const partnersSection = document.getElementById('partnersSection');
+                partnersSection.innerHTML = partners.map(partner => `
+                    <div class="border rounded-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-${partner.color}-100 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-2xl">${partner.icon}</span>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">${partner.name}</h3>
+                                <p class="text-gray-600 text-sm">${partner.type}</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700">${partner.description}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Load blog posts
+            const posts = await apiCall('/blog-posts');
+            if (posts) {
+                const blogPosts = document.getElementById('blogPosts');
+                blogPosts.innerHTML = posts.map(post => `
+                    <article class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">${post.title}</h2>
+                        <p class="text-gray-600 mb-4">Published on ${new Date(post.created_at).toLocaleDateString()}</p>
+                        <p class="text-gray-700 mb-4">${post.excerpt}</p>
+                        <a href="#" class="text-red-600 hover:text-red-800 font-medium">Read More →</a>
+                    </article>
+                `).join('');
+            }
+        }
+
+        // Load testimonials
+        async function loadTestimonials() {
+            const testimonials = await apiCall('/testimonials');
+            if (testimonials) {
+                const testimonialsSection = document.getElementById('testimonialsSection');
+                testimonialsSection.innerHTML = testimonials.map(testimonial => `
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <span class="font-bold text-red-600">${testimonial.name.split(' ').map(n => n[0]).join('')}</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">${testimonial.name}</h3>
+                                <div class="text-yellow-400">${'⭐'.repeat(testimonial.rating)}</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700">"${testimonial.message}"</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Load FAQs
+        async function loadFAQs() {
+            const faqs = await apiCall('/faqs');
+            if (faqs) {
+                const faqSection = document.getElementById('faqSection');
+                faqSection.innerHTML = faqs.map((faq, index) => `
+                    <div class="bg-white rounded-lg shadow">
+                        <button onclick="toggleFAQ(${index + 1})" class="w-full px-6 py-4 text-left font-semibold text-gray-900 hover:bg-gray-50 flex justify-between items-center">
+                            ${faq.question}
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div id="faq${index + 1}" class="hidden px-6 pb-4">
+                            <p class="text-gray-700">${faq.answer}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Form handlers
+        document.getElementById('donorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            const result = await apiCall('/donors', 'POST', data);
+            if (result) {
+                showNotification('Donor registration successful! Welcome to Trust Blood community.');
+                e.target.reset();
+            }
+        });
+
+        document.getElementById('seekerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            const result = await apiCall('/seekers', 'POST', data);
+            if (result) {
+                showNotification('Blood request submitted successfully! We are searching for compatible donors.');
+                e.target.reset();
+            }
+        });
+
+        document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            const result = await apiCall('/feedback', 'POST', data);
+            if (result) {
+                showNotification(`Thank you for your ${data.rating}-star feedback! We appreciate your input.`);
+                e.target.reset();
+                setRating(0);
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            const result = await apiCall('/login', 'POST', data);
+            if (result) {
+                showNotification('Login successful! Welcome back to Trust Blood.');
+                // Handle successful login (store token, redirect, etc.)
+            }
+        });
+
+        // Quick modal functions
+        function showDonorForm() {
+            document.getElementById('quickModalTitle').textContent = 'Quick Donor Registration';
+            document.getElementById('quickModalContent').innerHTML = `
+                <form id="quickDonorForm" class="space-y-4">
+                    <input type="text" name="name" placeholder="Full Name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500">
+                    <input type="email" name="email" placeholder="Email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500">
+                    <select name="blood_type" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500">
+                        <option value="">Blood Type</option>
+                        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                    </select>
+                    <input type="tel" name="phone" placeholder="Phone Number" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500">
+                    <button type="submit" class="w-full bg-red-600 text-white py-2 px-4 rounded-md hover:bg-red-700">Register</button>
+                </form>
+            `;
+            
+            document.getElementById('quickDonorForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                const result = await apiCall('/donors/quick', 'POST', data);
+                if (result) {
+                    showNotification('Thank you for registering as a donor! We will contact you soon.');
+                    closeQuickModal();
+                }
+            });
+            
+            document.getElementById('quickModal').classList.remove('hidden');
+        }
+
+        function showSeekerForm() {
+            document.getElementById('quickModalTitle').textContent = 'Quick Blood Request';
+            document.getElementById('quickModalContent').innerHTML = `
+                <form id="quickSeekerForm" class="space-y-4">
+                    <input type="text" name="patient_name" placeholder="Patient Name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    <select name="blood_type" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Blood Type Needed</option>
+                        <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                        <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+                    </select>
+                    <input type="text" name="hospital" placeholder="Hospital/Location" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    <select name="urgency" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Urgency</option>
+                        <option>Emergency</option>
+                        <option>Urgent</option>
+                        <option>Routine</option>
+                    </select>
+                    <input type="tel" name="phone" placeholder="Contact Number" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700">Submit Request</button>
+                </form>
+            `;
+            
+            document.getElementById('quickSeekerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const data = Object.fromEntries(formData);
+                
+                const result = await apiCall('/seekers/quick', 'POST', data);
+                if (result) {
+                    showNotification('Your blood request has been submitted! We are searching for compatible donors.');
+                    closeQuickModal();
+                }
+            });
+            
+            document.getElementById('quickModal').classList.remove('hidden');
+        }
+
+        function closeQuickModal() {
+            document.getElementById('quickModal').classList.add('hidden');
+        }
+
+        // Utility functions
+        function toggleFAQ(id) {
+            const faq = document.getElementById(`faq${id}`);
+            const icon = event.target.querySelector('.faq-icon');
+            
+            if (faq.classList.contains('hidden')) {
+                faq.classList.remove('hidden');
+                icon.textContent = '-';
+            } else {
+                faq.classList.add('hidden');
+                icon.textContent = '+';
+            }
+        }
+
+        function setRating(rating) {
+            currentRating = rating;
+            document.getElementById('ratingInput').value = rating;
+            const stars = document.querySelectorAll('.rating-star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-gray-300');
+                    star.classList.add('text-yellow-400');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96f8d56f15983f33',t:'MTc1NTI2MjM5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
